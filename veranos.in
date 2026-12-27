@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Once veranos en Novelda · GeoVinalopó</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#123543;font:16px/1.5 system-ui}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:#00675e;font-weight:600}header{background:#102e39;color:white;padding:16px 5%}header a{color:white;text-decoration:none}main{width:93%;max-width:1180px;margin:26px auto}h1{font-size:clamp(30px,4vw,48px);margin:4px 0 16px;letter-spacing:-.05em;line-height:1.15}article{display:grid;grid-template-columns:1fr 1fr;gap:15px}section{border:1px solid #dfe6e4;border-radius:16px;background:white;padding:20px;min-width:0}button,select{border:1px solid #ccc;padding:9px;font:inherit;background:white;color:inherit;border-radius:9px;cursor:pointer}button[aria-pressed=true]{background:#10585b;color:white}canvas{width:100%;image-rendering:pixelated}#maps{display:flex;gap:4%}figure{margin:18px 0 4px;width:48%;text-align:center}strong{font-size:clamp(18px,2.7vw,30px);display:block;color:#00675e}small{color:#4d6569}h2{font-size:21px;margin:0 0 8px}#legend{height:10px;border-radius:8px;margin-top:12px}#delta{margin-top:16px;background:#edf6f1;padding:13px;border-radius:9px}svg{width:100%}footer{display:flex;gap:16px;flex-wrap:wrap;margin:15px 0}main>section{margin-top:15px}summary{cursor:pointer;font-weight:600}p{margin:8px 0}#list{display:flex;flex-wrap:wrap;gap:5px}#list button{font-size:13px;padding:5px 8px}@media(max-width:820px){article{display:block}section{margin-bottom:12px;padding:14px}header,button,select{font-size:14px}}
+</style>
+<header><b>GeoVinalopó</b><a href="clima.html">← Calor y vegetación</a><a href="index.html">Accesibilidad</a></header>
+<main><small>LANDSAT 8　 /　 JUNIO – AGOSTO　 /　 2015–2025</small><h1>Once veranos en Novelda</h1>
+<article><section><nav><button id="temp">Temperatura superficial</button><button id="nd">Vegetación</button></nav>
+<div id="maps"><figure><select id="a" aria-label="Primer verano"></select><strong id="va"></strong><canvas id="ca"></canvas></figure><figure><select id="b" aria-label="Segundo verano"></select><strong id="vb"></strong><canvas id="cb"></canvas></figure></div>
+<div id="legend"></div><div class="line" id="scale"></div><small>Norte arriba · Radio de 1,5 km · Medianas del área piloto</small><div id="delta" aria-live="polite"></div></section>
+<section><h2 id="title"></h2><small>7.848 celdas comunes · Mediana por verano</small><svg viewBox="0 0 440 238" id="plot" role="img"></svg><div id="list"></div><p><small>Elige un año para cambiar el mapa de la derecha.</small></p><div id="note"></div></section></article>
+<section><h2>Qué cambia entre veranos</h2><p>En 2025 la mediana de temperatura superficial alcanzó 47,62 °C, el valor más alto de la serie, seguida de 2024 con 47,49 °C. El mínimo fue 43,04 °C en 2017. El NDVI alcanzó su máximo en 2023 (0,259) y cayó a 0,177 en 2024.</p>
+<p>La diferencia entre 2015 y 2025 no basta para atribuir un cambio al clima o a la urbanización. Influyen el tiempo de cada verano, el riego y las fechas con cielo despejado. El satélite mide la superficie, no la temperatura del aire.</p>
+<details><summary>Método y comparación con el mapa de 2025</summary><p>Se usó Landsat 8 Collection 2 Level 2 (L2SP) de junio a agosto. Se filtraron nubes, sombras, nieve, saturación y reflectancias rojas o infrarrojas no positivas. Para cada píxel se calculó la mediana de al menos tres observaciones válidas y después la mediana espacial. La malla de 30 m remuestrea la señal térmica nativa de 100 m. En cada mapa los colores extremos agrupan valores fuera de la escala.</p><p>El estudio detallado de 2025 combina Landsat 8 y 9 con Sentinel-2. Esta serie mantiene Landsat 8 para ambos indicadores durante los once años. Las medianas de ambas páginas pueden diferir por el sensor, el filtrado y las fechas disponibles.</p></details>
+<footer><a href="veranos.csv" download>Serie CSV</a><a href="veranos.tif" download>GeoTIFF · 33 bandas</a><a href="veranos.js" download>Script de Earth Engine</a></footer><small>Ronald Alvarez Vaca · Datos Landsat USGS · Google Earth Engine</small></section></main>
+<script>
+const [rows,maps,w,h]=DATOS,$=id=>document.getElementById(id);
+let k=0;
+for(let id of ['a','b']){rows.forEach(([y],i)=>$(id).add(new Option(y,i)));$(id).onchange=render}
+$('b').value=10;
+$('nd').onclick=()=>{k=1;render()};$('temp').onclick=()=>{k=0;render()};
+function render(){
+let a=+$('a').value,b=+$('b').value,fmt=x=>x.toFixed(k?3:2).replace('.',',')+(k?'':' °C'),v=i=>rows[i][k+1],pal=k?['#a37b52','#e5dc99','#97ca83','#33885c','#00482f']:['#284887','#61b7ca','#fff1ad','#ef8547','#981337'];
+$('temp').setAttribute('aria-pressed',!k);$('nd').setAttribute('aria-pressed',!!k);
+$('legend').style.background='linear-gradient(90deg,'+pal.join(',')+')';
+$('scale').innerHTML=(k?['≤0','0,3','≥0,6']:['≤38 °C','45 °C','≥52 °C']).map(t=>'<small>'+t+'</small>').join('');
+let rgb=pal.map(c=>c.slice(1).match(/../g).map(z=>parseInt(z,16)));
+for(let [id,i] of [['a',a],['b',b]]){
+ $('v'+id).textContent=fmt(v(i));let c=$('c'+id);c.width=w;c.height=h;let g=c.getContext('2d');
+ maps[i][k].forEach((z,l)=>{if(z===-9999)return;let u=Math.max(0,Math.min(4,k?z/1500:(z/100-38)/3.5)),j=Math.min(3,Math.floor(u));g.fillStyle='rgb('+rgb[j].map((x,p)=>Math.round(x+(rgb[j+1][p]-x)*(u-j))).join(',')+')';g.fillRect(l%w,Math.floor(l/w),1,1)})
+}
+$('delta').textContent='Diferencia entre medianas ('+(2015+b)+' − '+(2015+a)+') '+(v(b)>v(a)?'+':'')+fmt(v(b)-v(a));
+$('title').textContent=k?'Índice de vegetación (NDVI)':'Temperatura superficial (°C)';
+let X=i=>44+37*i,Y=z=>198-170*(z-(k?.16:42))/(k?.11:6);
+$('plot').innerHTML=(k?[.16,.19,.22,.25]:[42,44,46,48]).map(z=>'<path d="M40 '+Y(z)+'h380" stroke="#d7dfdc"/><text font-size="13" y="'+(Y(z)+4)+'">'+String(z).replace('.',',')+'</text>').join('')+'<polyline fill="none" stroke="#0c776c" stroke-width="3" points="'+rows.map((r,i)=>X(i)+','+Y(v(i))).join(' ')+'"/>'+rows.map(([y],i)=>'<circle cx="'+X(i)+'" cy="'+Y(v(i))+'" r="'+(i===a||i===b?7:4)+'" fill="'+(i===b?'#ce5726':'#0c776c')+'"><title>'+y+' · '+fmt(v(i))+'</title></circle>'+(i%2?'':'<text x="'+X(i)+'" y="225" text-anchor="middle" font-size="14">'+y+'</text>')).join('');
+$('plot').setAttribute('aria-label',rows.map(([y],i)=>y+' '+fmt(v(i))).join(', '));
+$('list').innerHTML=rows.map(([y],i)=>'<button aria-pressed="'+(i===b)+'" onclick="pick('+i+')">'+y+'</button>').join('');
+$('note').textContent='Observaciones válidas por celda (mediana) · '+[a,b].map(i=>rows[i][0]+' → '+rows[i][3]).join(' · ');
+}
+function pick(i){$('b').value=i;render()}render()
+</script></html>

@@ -28,3 +28,9 @@ Se suma el enlace recto del edificio al nodo más próximo (máximo 204 m) a las
 Ejecuta `python3.12 clima.py` tras preparar secciones.gpkg y viviendas.csv. El programa utiliza los GeoTIFF de docs/ y los límites incorporados en docs/index.html. La plantilla clima.in incluye la interpretación específica de 2025. Actualízala si cambian los datos. El script de Earth Engine está en docs/Novelda.js.
 
 En docs/clima.csv, lst_C y ndvi son medianas espaciales sobre una malla común de 30 m. pearson mide la asociación lineal por sección. residentes, con_dato y en_p90 estiman respectivamente población del círculo, población con dato térmico y población en celdas que alcanzan el percentil 90 global de temperatura superficial. Se conservan decimales para permitir la agregación. Las estimaciones no miden riesgo sanitario.
+
+## [Once veranos en Novelda](https://ronaldalvarez777-jpg.github.io/geovinalopo/veranos.html)
+
+Ejecuta `python3.12 veranos.py` para regenerar el CSV y el comparador desde docs/veranos.tif. La plantilla veranos.in contiene el texto interpretativo específico de esta edición. El GeoTIFF se obtiene con docs/veranos.js en Earth Engine. Se etiquetaron las bandas en orden anual desde 2015 hasta 2025 (NDVI, temperatura superficial en °C y número de observaciones válidas) y se codificó la ausencia de datos como −9999. CRS EPSG:25830.
+
+El indicador de cada verano es la mediana espacial de medianas por píxel de junio a agosto. Solo se comparan celdas con centro en el círculo y al menos tres observaciones válidas cada año. El recuento corresponde a observaciones, no necesariamente a días distintos. La comparación es descriptiva. No se corrigen las diferencias meteorológicas entre fechas.
