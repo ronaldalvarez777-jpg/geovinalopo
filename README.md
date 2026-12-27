@@ -34,3 +34,11 @@ En docs/clima.csv, lst_C y ndvi son medianas espaciales sobre una malla común d
 Ejecuta `python3.12 veranos.py` para regenerar el CSV y el comparador desde docs/veranos.tif. La plantilla veranos.in contiene el texto interpretativo específico de esta edición. El GeoTIFF se obtiene con docs/veranos.js en Earth Engine. Se etiquetaron las bandas en orden anual desde 2015 hasta 2025 (NDVI, temperatura superficial en °C y número de observaciones válidas) y se codificó la ausencia de datos como −9999. CRS EPSG:25830.
 
 El indicador de cada verano es la mediana espacial de medianas por píxel de junio a agosto. Solo se comparan celdas con centro en el círculo y al menos tres observaciones válidas cada año. El recuento corresponde a observaciones, no necesariamente a días distintos. La comparación es descriptiva. No se corrigen las diferencias meteorológicas entre fechas.
+
+## [Patrones térmicos](https://ronaldalvarez777-jpg.github.io/geovinalopo/espacial.html)
+
+Ejecuta `python3.12 espacial.py` desde la raíz. El código lee docs/veranos.tif y genera el visor desde espacial.in, las 11 filas de espacial.csv y los 3.124 registros de cuadricula.csv. Los textos interpretativos corresponden a esta edición.
+
+Se consideran bloques completos de 150 m, con vecindad de reina de primer orden. Moran global usa pesos estandarizados por fila y una prueba unilateral de asociación positiva. Para Gi* se incluye el propio bloque y se contrasta el valor absoluto del estadístico. Se reutilizan 9.999 permutaciones de las posiciones con semilla 2025 y se suma uno a numerador y denominador. Se ajustan los valores p locales por Benjamini–Hochberg dentro de cada verano. El conteo de años es descriptivo.
+
+El modelo de error espacial estima T = α + β·10·NDVI + u, u = λWu + ε. Se maximiza la verosimilitud gaussiana perfilada en una rejilla de λ de −0,99 a 0,99 con paso 0,005. Se incluye el logaritmo del determinante mediante la matriz simétrica similar a W. Las columnas ols y sem expresan °C por 0,1 de NDVI. Los diagnósticos de Moran de residuos e innovaciones son descriptivos. Los coeficientes pueden cambiar con la escala y las variables omitidas.

@@ -1,0 +1,43 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Patrones térmicos · GeoVinalopó</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153440;background:#f2f5f4;font:16px/1.5 system-ui}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{background:#102e39;color:white;padding:16px 5%}header a{color:white;text-decoration:none}a{color:#00685e;font-weight:600}main{width:93%;max-width:1180px;margin:26px auto}h1{font-size:clamp(28px,4vw,44px);line-height:1.15;letter-spacing:-.04em;margin:8px 0 15px}article{display:grid;grid-template-columns:1.2fr 1fr;gap:15px}section{border:1px solid #dfe6e4;border-radius:16px;background:white;padding:20px;min-width:0}button,select{padding:9px;font:inherit;color:inherit;background:white;border:1px solid #ccd9d8;border-radius:9px;cursor:pointer}button[aria-pressed=true]{background:#10585b;color:white}svg{display:block;width:100%;max-height:450px}rect{cursor:pointer}rect:hover,rect:focus,rect.chosen{stroke:#112835;stroke-width:2;outline:none}small,#legend{color:#45636d;font-size:14px}i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px}h2{font-size:20px;margin:10px 0}strong{display:block;font-size:30px;color:#00675e}#info,.box{padding:12px;background:#eef5f2;border-radius:8px;margin-top:12px;font-size:14px}p{margin:8px 0 14px}main>section{margin-top:16px}summary{font-weight:bold;cursor:pointer}footer{display:flex;gap:15px;flex-wrap:wrap;margin-top:18px}.bar{height:9px;background:#e8eeed;border-radius:6px;margin:5px 0 15px}.bar div{background:#127f75;height:100%;border-radius:6px}@media(max-width:820px){article{display:block}section{margin-bottom:12px;padding:14px}button,header,select{font-size:14px}}
+</style>
+<header><b>GeoVinalopó</b><a href="veranos.html">Once veranos</a><a href="clima.html">Calor y vegetación</a><a href="index.html">Inicio</a></header>
+<main><small>NOVELDA　 /　 LANDSAT 8　 /　 2015–2025</small><h1>¿Dónde se concentra el calor?</h1>
+<p>Selecciona un verano para localizar grupos de celdas más cálidas o más frías que el conjunto del área estudiada.</p>
+<article><section><nav><button id="annual">Por verano</button><button id="freq">Frecuencia de calor</button><select id="year" aria-label="Verano del análisis"></select></nav>
+<svg id="map" viewBox="-8 -10 416 423" aria-label="Cuadrícula interactiva de Novelda"></svg>
+<div id="legend" class="row"></div><div id="info" aria-live="polite"></div><small>Celdas de 150 m · Norte arriba · Selecciona una celda para ver sus valores.</small></section>
+<section><div id="panel" aria-live="polite"></div><h2>¿Qué aporta el modelo espacial?</h2>
+<p>Diferencia estimada de temperatura superficial por cada 0,1 adicional de NDVI en el verano seleccionado.</p><div id="bars"></div><div class="box" id="diag"></div>
+<p><small>La asociación puede reflejar otros factores como el riego, los materiales y el uso del suelo. No predice cuánto enfriaría una intervención.</small></p></section></article>
+<section><h2>¿Se repiten las zonas cálidas?</h2><p>En 11 celdas se detectaron agrupaciones cálidas en al menos ocho de los once veranos. Ninguna apareció en los once. La frecuencia cuenta detecciones relativas a cada verano, no días de calor extremo.</p>
+<details><summary>Método, límites y lectura de los datos</summary>
+<p>Las medianas estivales de Landsat 8 se promedian en bloques completos de 5 × 5 píxeles. Se conservan 284 cuadrados de 150 m dentro del círculo del piloto (6,39 km²). El borde incompleto queda fuera. La agregación reduce el detalle artificial de la malla térmica remuestreada a 30 m. Las celdas próximas siguen compartiendo información.</p>
+<p>La I global de Moran mide la similitud de temperatura entre vecinos que comparten lado o esquina. Los pesos se normalizan por fila. Se contrasta agrupación positiva con 9.999 permutaciones aleatorias por verano. Getis-Ord Gi* incluye la propia celda y usa pesos binarios, permutación total bilateral y ajuste de Benjamini–Hochberg dentro de cada verano (q ≤ 0,05). El gris indica evidencia insuficiente. Los resultados dependen del tamaño de celda y de la vecindad.</p>
+<p>Se compara la regresión lineal ordinaria con un modelo de error espacial gaussiano por máxima verosimilitud, con intercepto y NDVI como único predictor. El error depende de los errores vecinos mediante λ. Se compara la I de los residuos ordinarios con la de las innovaciones filtradas. La comparación es descriptiva, sin validación predictiva ni inferencia causal.</p>
+<p>En QGIS importa cuadricula.csv con este y norte como coordenadas EPSG:25830 y filtra por verano. El campo grupo usa 1 para cálido, −1 para frío y 0 para el resto.</p></details>
+<footer><a href="espacial.csv" download>Resultados anuales</a><a href="cuadricula.csv" download>Datos para QGIS</a><a href="https://github.com/ronaldalvarez777-jpg/geovinalopo/blob/main/espacial.py">Código Python</a></footer>
+<p><small>Ronald Alvarez Vaca · Landsat USGS · Google Earth Engine</small></p></section></main>
+<script>
+const [years,data]=DATOS,$=s=>document.getElementById(s),fmt=(x,n=3)=>x.toFixed(n).replace('.',',');
+let mode=false,selected=-1;
+const hits=data[0].map((_,i)=>data.filter(g=>g[i][6]===1).length);
+years.forEach(([y],i)=>$('year').add(new Option(y,i)));$('year').value=10;
+function inspect(i){selected=i;let k=+$('year').value,[r,c,t,n,z,q]=data[k][i];
+$('info').textContent='Fila '+r+' · Columna '+c+' · '+years[k][0]+' | '+fmt(t,2)+' °C · NDVI '+fmt(n)+' · Gi* '+fmt(z,2)+' · q '+fmt(q,4)+' · Cálida en '+hits[i]+'/11 veranos';
+document.querySelectorAll('rect').forEach((el,j)=>el.classList.toggle('chosen',j===i))}
+function draw(){
+let k=+$('year').value,[y,m,p,h,c,o,s,l,ro,rs]=years[k];
+$('annual').setAttribute('aria-pressed',!mode);$('freq').setAttribute('aria-pressed',mode);
+let colors=mode?['#e0e8e8','#ffd498','#f58d52','#ce4834','#821c39']:['#2666a1','#dce5e6','#cd422b'];
+$('legend').innerHTML=(mode?['0','1–2','3–5','6–7','8–11 veranos']:['Fría','Sin evidencia','Cálida']).map((v,i)=>'<span><i style="background:'+colors[i]+'"></i>'+v+'</span>').join('');
+$('map').innerHTML=data[k].map(([r,col,t,n,z,q,g],i)=>'<rect role="button" aria-label="Fila '+r+' columna '+col+'" tabindex="0" x="'+col*20+'" y="'+r*20+'" width="19" height="19" rx="2" fill="'+colors[mode?[1,3,6,8].filter(a=>hits[i]>=a).length:g+1]+'" onclick="inspect('+i+')" onkeydown="if(event.key===\'Enter\')inspect('+i+')"><title>'+fmt(t,2)+' °C · '+hits[i]+' veranos cálidos</title></rect>').join('')+'<text x="362" y="20" font-size="13">↑ N</text><path d="M0 391h60" stroke="#142f39" stroke-width="3"/><text y="408" font-size="12">450 m</text>';
+$('info').textContent=mode?'Mapa de 2015 a 2025. El selector cambia el panel anual y la ficha de cada celda.':'Mapa de '+y+' · Getis-Ord Gi* con ajuste por comparaciones múltiples.';
+if(selected>=0)inspect(selected);
+$('panel').innerHTML='<small>VERANO DE '+y+' · 284 CELDAS</small><div class="row"><div><strong>'+fmt(m)+'</strong>I de Moran</div><div><strong style="color:#bf4029">'+h+'</strong>Cálidas</div><div><strong style="color:#2666a1">'+c+'</strong>Frías</div></div><p>Las temperaturas similares se agrupan más de lo esperado al redistribuirlas al azar (p = '+fmt(p,4)+').</p>';
+$('bars').innerHTML=[o,s].map((b,i)=>'<div class="row">'+(i?'Error espacial':'Regresión ordinaria')+'<b>'+fmt(b,2)+' °C</b></div><div class="bar"><div style="width:'+Math.abs(b*100)+'%"></div></div>').join('');
+$('diag').textContent='La I de Moran del error pasa de '+fmt(ro)+' a '+fmt(rs)+' tras el ajuste espacial (λ = '+fmt(l)+'). Queda menos agrupación residual.';
+}
+$('year').onchange=draw;$('freq').onclick=()=>{mode=true;draw()};$('annual').onclick=()=>{mode=false;draw()};draw()
+</script></html>
