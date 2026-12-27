@@ -13,6 +13,8 @@ for key,template in zip(links[1:],['visor.html.in','clima.in','veranos.in','espa
         s=re.sub('<header.*?</header>',header(key),path.read_text(),count=1)
         if 'geo.css' not in s:s=s.replace('</style>','</style><link rel="stylesheet" href="geo.css">',1)
         path.write_text(s)
+method=d/'metodo.html'
+method.write_text(re.sub('<header.*?</header>',header('metodo'),method.read_text(),count=1))
 areas,roads,points=json.loads((d/'acceso.html').read_text().split('const [areas,roads,points]=')[1].split(';')[0])
 art=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2000 -1700 4000 3400" role="img" aria-label="Calles de Novelda y destinos del estudio de accesibilidad"><defs><clipPath id="cut"><circle r="1500"/></clipPath></defs><path d="{roads}" fill="none" stroke="#33595b" stroke-width="6"/><circle r="1500" fill="#134d50" stroke="#9cdabe" stroke-width="5"/><g clip-path="url(#cut)"><path d="{roads}" fill="none" stroke="#91dac1" stroke-width="7"/>'''
 for _,_,pos in points:

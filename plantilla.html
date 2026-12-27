@@ -1,0 +1,18 @@
+<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoVinalopó · Novelda</title>
+<style>body{background:#f5f4ed;color:#153d42;font:16px/1.5 system-ui;margin:4vw auto;max-width:1180px;padding:0 3vw}main{display:grid;grid-template-columns:320px 1fr;align-items:center;gap:3vw}h1{font-size:38px;line-height:1.1}button{display:flex;justify-content:space-between;width:100%;padding:13px;border:none;border-bottom:1px solid #ccd6cf;background:transparent;color:inherit;font:inherit;cursor:pointer}button.active{background:#074f51;color:white;border-radius:6px}svg{width:100%}small{letter-spacing:1px}footer{font-size:13px;border-top:1px solid #cad4cf;padding:14px 0}a{color:inherit}@media(max-width:750px){main{display:block}}</style>
+<main><section><small>GEOVINALOPÓ　/　01</small><h1>Novelda a<br>15 minutos</h1><p>Porcentaje de la longitud de red desde la que se llega a pie a cada destino.</p><div id="menu"></div><p id="key"></p></section>
+<svg viewBox="-1600 -1600 3200 3200" aria-label="Red peatonal de Novelda, norte arriba"></svg></main>
+<footer>113,16 km analizados · Radio de 1,5 km · 4,5 km/h · Norte arriba · <a href="https://www.openstreetmap.org/copyright">© colaboradores de OpenStreetMap</a> · 27/12/2026<br>Estimación por punto medio de tramo. Los puntos representan registros cartográficos y pueden diferir de las entradas reales.</footer>
+<script>
+const [lines,dots,names,stats]=DATOS_JSON;
+const svg=document.querySelector('svg'),menu=document.querySelector('#menu'),key=document.querySelector('#key');
+function draw(i){
+Array.from(menu.children).forEach(b=>b.classList.toggle('active',b.value==i))
+let paths=['','','','','',''],colors=['#bec7c7','#db9474','#daa344','#8ca868','#279b91','#004650'];
+for(let [x,y,u,v,n,...flags] of lines)paths[i===5?n:flags[i]*5]+='M'+x+' '+y+'L'+u+' '+v;
+svg.innerHTML='<circle r="1500" fill="#fffef9"/>'+paths.map((d,k)=>'<path fill="none" stroke="'+colors[k]+'" stroke-width="8" stroke-linecap="round" d="'+d+'"/>').join('')+'<path d="M-1450 1400h500" stroke="#153d42" stroke-width="10"/><text x="-1450" y="1360" font-size="56">500 m</text>';
+if(i!==5)for(let [x,y,j,name] of dots)if(i===j&&Math.hypot(x,y)<=1500){
+let c=document.createElementNS(svg.namespaceURI,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',22);c.setAttribute('stroke','white');c.setAttribute('stroke-width',6);c.setAttribute('fill','#b63348');let t=document.createElementNS(svg.namespaceURI,'title');t.textContent=name;c.append(t);svg.append(c)}
+key.innerHTML=i===5?'Categorías a 15 min o menos<br>'+colors.map((c,k)=>'<b style="color:'+c+'">━</b> '+k).join('　'):'<b style="color:#004650">━</b> Hasta 15 min　<b style="color:#9baaaa">━</b> Más de 15 min<br>🔴 Destinos dentro del círculo'}
+for(let i of [5,0,1,2,3,4]){let b=document.createElement('button');b.value=i;b.innerHTML=(names[i]||'Las cinco categorías')+'<strong>'+stats[i].toFixed(1).replace('.',',')+' %</strong>';b.onclick=()=>draw(i);menu.append(b)}draw(5)
+</script></html>

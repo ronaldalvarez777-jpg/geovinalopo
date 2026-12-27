@@ -2,7 +2,15 @@
 
 [Portada](https://ronaldalvarez777-jpg.github.io/geovinalopo/) · [Accesibilidad](https://ronaldalvarez777-jpg.github.io/geovinalopo/acceso.html) · [Calor y vegetación](https://ronaldalvarez777-jpg.github.io/geovinalopo/clima.html) · [Once veranos](https://ronaldalvarez777-jpg.github.io/geovinalopo/veranos.html) · [Patrones térmicos](https://ronaldalvarez777-jpg.github.io/geovinalopo/espacial.html)
 
-Para regenerar la portada y la navegación ejecuta `python3.12 portada.py` después de actualizar los módulos. La plantilla es inicio.in. Las miniaturas sintetizan la red, las temperaturas de Landsat 8, las medianas de los once veranos y los grupos térmicos. Revisa los textos y cifras al cambiar de edición.
+Para regenerar la portada y la navegación ejecuta `python3.12 portada.py` después de actualizar los módulos. La plantilla es inicio.in. Las miniaturas sintetizan la red, las temperaturas de Landsat 8, las medianas de los once veranos y los grupos térmicos. Revisa los textos y cifras al cambiar de edición, incluida docs/metodo.html.
+
+## Revisión técnica
+
+[Inundabilidad](https://ronaldalvarez777-jpg.github.io/geovinalopo/inundacion.html) · [Guía de lectura y validación](https://ronaldalvarez777-jpg.github.io/geovinalopo/metodo.html)
+
+Desde la raíz, instala las dependencias con Python 3.12 y ejecuta `python3.12 verificar.py` sin optimización. Utiliza únicamente datos de docs/ y genera sensibilidad.csv. Comprueba los escenarios de accesibilidad, la suma de residentes, las medianas satelitales, los recuentos Gi* y las métricas de clasificación a partir de las dos bandas del GeoTIFF. Para 2025 desplaza bloques de 150 m en las 25 posiciones posibles de la malla de 30 m. Los resultados describen la sensibilidad al origen y al borde, sin cambiar la escala.
+
+Para regenerar los cinco módulos sigue las instrucciones de cada apartado. El repositorio incluye datos agregados y rásteres, pero los insumos de población, red y relieve se obtienen aparte. Los resultados exactos dependen de la versión de esos insumos.
 
 ## Población y ciudad de 15 minutos
 
