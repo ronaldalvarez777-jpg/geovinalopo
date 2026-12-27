@@ -22,3 +22,9 @@ Elaboración propia con datos del INE, Dirección General del Catastro y colabor
 
 Se suma el enlace recto del edificio al nodo más próximo (máximo 204 m) a las distancias de red de RED.md, incluido el enlace al destino. No se verificaron portales ni barreras. Se cruzan población y límites de 2024 con Catastro y OSM de 2026. Es un escenario exploratorio, no una medición oficial ni una estimación de cobertura de todo el municipio.
 
+
+## [Calor y vegetación](https://ronaldalvarez777-jpg.github.io/geovinalopo/clima.html)
+
+Ejecuta `python3.12 clima.py` tras preparar secciones.gpkg y viviendas.csv. El programa utiliza los GeoTIFF de docs/ y los límites incorporados en docs/index.html. La plantilla clima.in incluye la interpretación específica de 2025. Actualízala si cambian los datos. El script de Earth Engine está en docs/Novelda.js.
+
+En docs/clima.csv, lst_C y ndvi son medianas espaciales sobre una malla común de 30 m. pearson mide la asociación lineal por sección. residentes, con_dato y en_p90 estiman respectivamente población del círculo, población con dato térmico y población en celdas que alcanzan el percentil 90 global de temperatura superficial. Se conservan decimales para permitir la agregación. Las estimaciones no miden riesgo sanitario.

@@ -1,0 +1,48 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calor y vegetación · GeoVinalopó</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153440;background:#f2f5f4;font:16px/1.45 system-ui}header{background:#102e39;color:white;padding:16px 5%;display:flex;justify-content:space-between}a{color:#00685e;font-weight:600}header a{color:white;text-decoration:none}main{width:93%;max-width:1220px;margin:26px auto}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em;margin:4px 0 16px}article{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}section{border:1px solid #dfe6e4;border-radius:17px;background:white;padding:20px;min-width:0}nav,footer{display:flex;gap:8px;flex-wrap:wrap}select,button{padding:9px;font:inherit;color:inherit;background:white;border:1px solid #ccd9d8;border-radius:9px;cursor:pointer}select{width:100%}button.active{background:#104f54;color:white}#map{display:block;width:100%;max-height:530px}path{cursor:pointer;stroke-width:4;stroke:#182f3a;fill:transparent}path:hover,path.pick{stroke:white;stroke-width:13;fill:#fff2}small{color:#45636d}#legend{display:flex;justify-content:space-between;font-size:13px;border-top:10px solid;border-image:var(--bar) 1;padding-top:5px}h2{font-size:21px;margin:16px 0 6px}p{margin:6px 0 12px}.metrics{display:flex;gap:22px;margin-top:12px}.metrics b,strong{display:block;font-size:clamp(23px,3vw,34px);color:#00675e}#focus{padding:12px;background:#eff6f3;border-radius:10px;margin-top:14px}#chart{width:100%;display:block}footer{margin-top:16px;gap:18px}details{margin-top:14px}summary{cursor:pointer;font-weight:650}section+section{font-size:15px}main>section{margin-top:16px}@media(max-width:800px){article{display:block}section{margin-bottom:12px;padding:13px}button,header{font-size:14px}}
+</style>
+<header><b>GeoVinalopó</b><a href="index.html">← Accesibilidad</a></header>
+<main><small>NOVELDA　 /　 JUNIO – AGOSTO 2025</small><h1>Calor y vegetación en Novelda</h1>
+<article><section><nav><button>Temperatura</button><button>Vegetación</button><button>10 % más cálido</button></nav>
+<svg id="map" viewBox="-1600 -1600 3200 3200" aria-label="Mapa del área de estudio con límites censales"><defs><clipPath id="circle"><circle r="1500"/></clipPath></defs><image id="layer" clip-path="url(#circle)" style="image-rendering:pixelated"/><g id="limits"></g><text x="1350" y="-1320" font-size="90">↑ N</text><text x="-1490" y="1420" font-size="64">500 m</text><line x1="-1490" y1="1460" x2="-990" y2="1460" stroke="#153440" stroke-width="14"/></svg>
+<div id="legend"></div><p><small id="hint"></small></p><small>Selecciona una sección en el mapa o en la lista. Radio de 1,5 km.</small></section>
+<section><select id="area" aria-label="Sección censal"></select><div id="stats" aria-live="polite"></div>
+<h2>Vegetación y temperatura</h2><small>Área piloto completa · Una marca por celda de 30 m</small>
+<canvas id="chart" width="800" height="340"></canvas>
+<p>La relación es negativa y débil (r = −0,29). Las celdas con más vegetación tienden a presentar temperaturas superficiales menores, con mucha variación para un mismo nivel de vegetación.</p></section></article>
+<section><h2>¿Dónde conviene comprobar las condiciones a pie de calle?</h2>
+<p>La sección 02003 reúne unos 581 de los 671 residentes estimados en el decil más cálido. Sería un buen punto de partida para medir sombra y temperatura del aire en recorridos peatonales. El satélite mide superficies como tejados y pavimento. Para evaluar vulnerabilidad personal se necesitan además datos de exposición y sensibilidad.</p>
+<details><summary>Método, fuentes y límites</summary>
+<p>Medianas estivales por píxel con al menos tres observaciones válidas tras filtrar nubes. Sentinel‑2 SR Harmonized aporta el NDVI a 10 m. Landsat 8 y 9 Collection 2 Level 2 aporta temperatura superficial en una malla de 30 m con señal térmica nativa de 100 m. Las fechas válidas pueden diferir. El NDVI se promedia sobre la malla térmica antes de calcular medianas espaciales y correlaciones de Pearson en 7.848 celdas con centro dentro del círculo. Los valores pueden diferir del resumen original a resolución nativa. La autocorrelación espacial y los usos del suelo limitan la interpretación causal.</p>
+<p>El percentil 90 local (49,37 °C, redondeado) permite comparar zonas y no constituye una alerta sanitaria. Se asigna a cada edificio la temperatura de la celda de su punto interior. Se distribuye la población del INE de 2024 según las viviendas del Catastro de 2026 dentro de cada sección. No se conoce la ocupación real. Las cifras se redondean por separado.</p></details>
+<footer><a href="clima.csv" download>Tabla por sección</a><a href="NDVI_2025.tif" download>NDVI GeoTIFF</a><a href="LST_C_2025.tif" download>Temperatura GeoTIFF</a><a href="Novelda.js" download>Script Earth Engine</a></footer>
+<p><small>Ronald Alvarez Vaca · Contiene datos modificados de Copernicus Sentinel (2025) · Landsat USGS · Google Earth Engine · INE · Dirección General del Catastro</small></p></section></main>
+<script>
+const [t,n,areas,rows,p90,pairs]=DATOS;
+const $=id=>document.getElementById(id),fmt=(v,k=0)=>v.toLocaleString('de-DE',{minimumFractionDigits:k,maximumFractionDigits:k});
+const colors=[['#273e84','#62b9c9','#fff1ad','#f3894e','#9b1734'],['#b58056','#e7d594','#a3cc7e','#418e55','#004c39'],['#dbe5e4','#ae2841']];
+rows.forEach((r,i)=>$('area').add(new Option(i?'Sección '+r[0].slice(5):'Toda el área piloto',i)));
+function select(i){
+ $('area').value=i;let r=rows[i];
+ $('stats').innerHTML='<div class="metrics"><div><small>Superficie</small><b>'+fmt(r[2],2)+' °C</b></div><div><small>NDVI</small><b>'+fmt(r[3],3)+'</b></div></div><small>Medianas · '+fmt(r[1])+' celdas · Pearson '+fmt(r[4],2)+'</small><div id="focus">Residentes en el 10 % más cálido del área piloto<strong>'+fmt(r[7]/r[6]*100,1)+' %</strong>≈ '+fmt(r[7])+' de '+fmt(r[6])+' residentes estimados</div>';
+ document.querySelectorAll('#limits path').forEach((el,j)=>el.classList.toggle('pick',i===j+1))
+}
+areas.forEach(([id,d],j)=>{let p=document.createElementNS($('map').namespaceURI,'path');p.setAttribute('d',d);p.onclick=()=>select(j+1);p.innerHTML='<title>Sección '+id.slice(5)+'</title>';$('limits').append(p)});
+$('area').onchange=e=>select(+e.target.value);select(0);
+function draw(k){
+ document.querySelectorAll('button').forEach((el,j)=>el.classList.toggle('active',j===k));
+ let [w,h,x,y,res,a]=k===1?n:t,c=document.createElement('canvas');c.width=w;c.height=h;
+ let ctx=c.getContext('2d'),pal=colors[k],rgb=pal.map(s=>s.slice(1).match(/../g).map(v=>parseInt(v,16)));
+ a.forEach((v,i)=>{if(v===-999)return;let u=k===2?+(v>=p90):Math.max(0,Math.min(4,k===0?(v-43)/2:v*6.66667)),j=Math.min(rgb.length-2,Math.floor(u));ctx.fillStyle='rgb('+rgb[j].map((a,l)=>Math.round(a+(rgb[j+1][l]-a)*(u-j))).join(',')+')';ctx.fillRect(i%w,Math.floor(i/w),1,1)});
+ for(let [key,v] of Object.entries({x,y,width:w*res,height:h*res,href:c.toDataURL()}))$('layer').setAttribute(key,v);
+ $('legend').style.setProperty('--bar','linear-gradient(90deg,'+(k===2?'#dbe5e4 50%,#ae2841 50%':pal.join(','))+')');
+ $('legend').innerHTML=[['≤43 °C','47 °C','≥51 °C'],['≤0','0,3','≥0,6'],['Por debajo del P90','Desde 49,37 °C']][k].map(v=>'<span>'+v+'</span>').join('');
+ $('hint').textContent=['Temperatura superficial · Landsat 8 y 9 · 30 m','NDVI · Sentinel-2 · 10 m','Decil superior de temperatura superficial · Landsat · 30 m'][k]
+}
+document.querySelectorAll('button').forEach((el,k)=>el.onclick=()=>draw(k));draw(0);
+let ctx=$('chart').getContext('2d');ctx.font='22px system-ui';let lo=Math.floor(Math.min(...pairs.map(p=>p[1]))),Y=v=>270-230*(v-lo)/(52-lo),X=v=>75+770*(v+.1);
+for(let y=lo;y<=52;y+=2){ctx.fillStyle='#49626b';ctx.fillText(y+'°',8,Y(y)+6);ctx.fillStyle='#d5dfdc';ctx.fillRect(65,Y(y),710,1)}
+for(let x of [0,.2,.4,.6]){ctx.fillStyle='#49626b';ctx.fillText(fmt(x,1),X(x)-12,300)}
+ctx.fillText('NDVI',390,335);ctx.fillText('°C',8,26);ctx.fillStyle='#00675e30';for(let [x,y] of pairs)ctx.fillRect(X(x),Y(y),5,5)
+</script></html>
