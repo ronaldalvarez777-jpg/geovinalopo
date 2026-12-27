@@ -1,0 +1,5 @@
+[out:json][timeout:60];
+(way(around:2700,38.385,-0.767)[highway][highway!~"^(motorway|motorway_link|trunk|trunk_link|construction|proposed|raceway)$"][foot!~"^(no|private)$"][access!~"^(no|private)$"];
+nwr(around:2700,38.385,-0.767)[amenity=pharmacy];);
+out body center;
+>;out skel qt;

@@ -1,0 +1,62 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoVinalopó · Novelda en 15 minutos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#142f39;font:15px/1.45 system-ui,sans-serif}header{background:#102e39;color:white;padding:17px 5%;display:flex;align-items:center;gap:12px}header b{font-size:21px;letter-spacing:-.7px}header span{margin-left:auto;font-size:13px;color:#c5dedc}main{width:92%;max-width:1360px;margin:26px auto}h1{font-size:clamp(26px,3vw,40px);letter-spacing:-1.4px;margin:0}p{margin:4px 0 16px;color:#49626b}article{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}aside,section,details{background:white;border:1px solid #dfe6e4;border-radius:18px;overflow:hidden}aside{padding:24px}section{display:flex;flex-direction:column}nav,.row{display:flex;align-items:center;gap:10px;justify-content:space-between}nav{padding:15px 18px;flex-wrap:wrap}select,button{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #ccd9d8;border-radius:8px;padding:8px;max-width:100%}button:hover{background:#e5f3ed}button[aria-pressed=true]{background:#114f54;color:white}#map{position:relative;background:#e6ece9;flex:1;min-height:450px}#geo{position:absolute;width:100%;height:100%;inset:0}.area{cursor:pointer;stroke:#234354;stroke-width:4}.area:hover,.area.pick{stroke:#112835;stroke-width:14}#legend{padding:14px 18px;font-size:12px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}#pct{font-size:54px;font-weight:700;letter-spacing:-2px;color:#006962}small{font-size:12px;color:#486168}h3{font-size:15px;margin:16px 0 8px}#summary{background:#edf6f2;border-radius:12px;padding:15px;margin-top:16px}#bars button{width:100%;border:0;text-align:left;padding:5px 0;font-size:14px}meter{width:100%}.track{background:#e9efee;height:7px;border-radius:6px;overflow:hidden;margin-top:4px}.fill{height:100%;background:#13837b}details{margin-top:16px;padding:16px 22px;font-size:14px}summary{cursor:pointer;font-weight:600}a{color:#006962}#speed{display:flex;gap:5px}#speed button{flex:1}#north{position:absolute;top:15px;right:17px;text-align:center;font-weight:bold}footer{margin:14px 0;font-size:13px;color:#486168}#where{width:100%;font-weight:600}#scope{font-size:14px}#dots{position:absolute;bottom:10px;left:12px;background:#ffffffed;padding:6px;border-radius:6px;font-size:12px}
+@media(max-width:850px){article{grid-template-columns:1fr}#map{min-height:0;aspect-ratio:1/1}header span{font-size:11px}aside{padding:16px}main{margin:16px auto}nav{padding:12px}#legend{gap:7px;padding:10px}#pct{font-size:42px}}
+
+header a{color:white;text-decoration:none;font-weight:600;font-size:14px}
+.by{font-size:13px;font-weight:650;color:#10665e;letter-spacing:.35px;margin-bottom:8px}
+.story{display:block;padding:clamp(18px,3vw,40px);margin:18px 0}
+.story h2{font-size:clamp(21px,3vw,30px);letter-spacing:-.7px;margin:0 0 12px}
+.story p{max-width:79ch;font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:18px;font-weight:600}
+@media(max-width:600px){header span{display:none}header a{margin-left:auto}.by{font-size:12px}}
+</style>
+<header><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#7fe0bf" stroke-width="2.5"><path d="M2 10L16 3 30 10 16 17Z M2 16L16 23 30 16 M2 22L16 29 30 22"/></svg><b>GeoVinalopó</b><span>Novelda · Alicante</span><a href="https://github.com/ronaldalvarez777-jpg/geovinalopo">GitHub ↗</a></header>
+<main><div class="by">Ronald Alvarez Vaca · Geógrafo</div><h1>Novelda en 15 minutos</h1><p>¿Qué proporción de residentes puede llegar a pie a los cinco tipos de servicio? Explora un radio de 1,5 km en Novelda.</p>
+<article><section><nav><b>Cobertura por sección</b><select id="service" aria-label="Servicio"></select></nav>
+<div id="map"><svg id="geo" viewBox="-1630 -1630 3260 3260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa de secciones censales de Novelda"></svg><div id="north">N<br>▲</div><label id="dots"><input id="show" type="checkbox"> Ver destinos</label></div>
+<div id="legend"></div></section>
+<aside><select id="where" aria-label="Área de los indicadores"></select>
+<h3>Velocidad al caminar</h3><div id="speed"></div>
+<div id="summary" aria-live="polite"><b id="scope"></b><div id="pct"></div><div id="count"></div></div>
+<h3>Acceso por servicio</h3><div id="bars"></div>
+<h3>Comparación por velocidad</h3><div id="compare" class="row"></div>
+</aside></article>
+<section class="story"><h2>El centro sanitario marca la diferencia</h2>
+<p>En el conjunto del área piloto, a 4,5 km/h, unas <b>12.443 de 24.230 personas</b> podrían llegar a las cinco categorías. Farmacias, centros educativos, supermercados y parques superan por separado el 98 % de cobertura. Solo 16 residentes estimados podrían llegar al Centre Sanitari Integrat sin alcanzar también las otras cuatro categorías.</p>
+<p>El resultado depende de haber elegido un único centro sanitario. Incluir otras consultas cambiaría la pregunta. También importa el ritmo de marcha. Al pasar de 4 a 5 km/h, la cobertura conjunta estimada sube del 45,3 % al 59,7 %.</p>
+<h2>De las calles a las viviendas</h2>
+<p>El 30,8 % de la longitud de las calles analizadas cumple el criterio a 4,5 km/h. Al ponderar por población estimada en las viviendas, el porcentaje alcanza el 51,4 %. La diferencia muestra por qué medir kilómetros de calle puede dar una impresión distinta de la accesibilidad de los residentes.</p>
+<p>Este análisis exploratorio combina población de 2024 con edificios y red viaria de 2026. Conviene verificar los accesos a pie sobre el terreno antes de tomar decisiones de planificación.</p>
+<div class="links"><a href="cobertura.csv" download>Descargar resultados CSV ↓</a><a href="https://github.com/ronaldalvarez777-jpg/geovinalopo#readme">Código y metodología ↗</a></div></section>
+<details><summary>Cómo interpretar el mapa y descargar los datos</summary>
+<p>Selecciona una sección en el mapa o en la lista. Su contorno se resalta y el panel muestra solo la población estimada dentro del círculo. El mapa siempre compara todas las secciones. Los puntos representan destinos del círculo, aunque el cálculo también incluye destinos exteriores.</p>
+<p>«Cinco categorías» exige llegar a un destino de cada tipo en viajes independientes de hasta 15 minutos. El único destino sanitario elegido es el Centre Sanitari Integrat. Educación incluye centros de adultos. Los registros de servicios requieren validación.</p>
+<p>Se repartieron los 26.448 habitantes de 22 secciones de Novelda según las viviendas de cada edificio, suponiendo ocupación uniforme por sección. El piloto incluye 4.485 edificios. Se sumaron conexiones rectas a la red y recorridos mínimos. No se verificaron entradas, pendientes, barreras ni horarios. Las cifras son estimaciones, no recuentos municipales. Se redondean por separado.</p>
+<button id="download">Descargar CSV por sección</button></details>
+<footer>Elaboración propia · <a href="https://ine.es/jaxiT3/Tabla.htm?t=30841">INE 2024</a> · Dirección General del Catastro 2026 · <a href="https://www.openstreetmap.org/copyright">© colaboradores de OpenStreetMap, ODbL</a> 2026</footer></main>
+<script>
+const [areas,roads,points]=DATA_JSON;
+const $=id=>document.getElementById(id), names=['Farmacias','Educación','Supermercados','Parques','Centre Sanitari Integrat','Cinco categorías'],speeds=['4','4,5','5'],colors=['#f1ae72','#f7da99','#b9dfc8','#5ab6a8','#126864','#ccd2d0'];
+let speed=1,service=5,sel=-1;
+const fmt=n=>Math.round(n).toLocaleString('de-DE'),pct=(n,t)=>t?(100*n/t).toFixed(1).replace('.',',')+' %':'Sin población';
+const total=['Área piloto','',areas.reduce((s,a)=>s+a[2],0),areas[0][3].map((_,i)=>areas.reduce((s,a)=>s+a[3][i],0))];
+const label=a=>'Sección '+a[0].slice(5);
+for(let i of [5,0,1,2,3,4])$('service').add(new Option(names[i],i));
+$('where').add(new Option('Toda el área piloto',-1));areas.forEach((a,i)=>$('where').add(new Option(label(a),i)));
+$('legend').innerHTML=colors.map((c,i)=>'<span><i style="background:'+c+'"></i>'+['< 20 %','20–39 %','40–59 %','60–79 %','80–100 %','Sin población'][i]+'</span>').join('');
+function render(){
+let a=areas[sel]||total,t=a[2],idx=speed*6+service;
+$('where').value=sel;$('service').value=service;
+$('speed').innerHTML=speeds.map((x,i)=>'<button aria-pressed="'+(speed===i)+'" onclick="speed='+i+';render()">'+x+' km/h</button>').join('');
+$('scope').textContent=names[service]+' · hasta 15 min';$('pct').textContent=pct(a[3][idx],t);
+$('count').textContent=fmt(a[3][idx])+' de '+fmt(t)+' residentes estimados';
+$('bars').innerHTML=names.slice(0,5).map((x,i)=>{let n=a[3][speed*6+i];return '<button onclick="service='+i+';render()"><div class="row">'+x+'<b>'+pct(n,t)+'</b></div><div class="track"><div class="fill" style="width:'+(t?100*n/t:0)+'%"></div></div></button>'}).join('');
+$('compare').innerHTML=speeds.map((x,i)=>'<div><small>'+x+' km/h</small><br><b>'+pct(a[3][i*6+service],t)+'</b></div>').join('');
+$('geo').innerHTML='<path d="'+roads+'" stroke="#c7d4d0" stroke-width="5"/>'+areas.map((r,i)=>'<path class="area '+(i===sel?'pick':'')+'" fill-rule="evenodd" onclick="sel=sel==='+i+'?-1:'+i+';render()" fill="'+colors[r[2]?Math.min(4,Math.floor(5*r[3][idx]/r[2])):5]+'" d="'+r[1]+'"><title>'+label(r)+' · '+pct(r[3][idx],r[2])+'</title></path>').join('')+'<path pointer-events="none" d="'+roads+'" stroke="white" opacity=".48" stroke-width="4"/><g transform="translate(840 1440)" pointer-events="none"><path d="M0 0H500" stroke="#142f39" stroke-width="12"/><text y="-30" font-size="68">500 m</text></g>';
+if($('show').checked)for(let [i,name,pos] of points)if(service===5||service===i){let c=document.createElementNS($('geo').namespaceURI,'circle');let [x,y]=pos.split(',');for(let [k,v] of Object.entries({cx:x,cy:y,r:23,fill:'#142f39',stroke:'white','stroke-width':6}))c.setAttribute(k,v);let title=document.createElementNS(c.namespaceURI,'title');title.textContent=names[i]+' · '+name;c.append(title);$('geo').append(c)}
+}
+$('geo').setAttribute('preserveAspectRatio','xMidYMid meet');
+$('where').onchange=e=>{sel=+e.target.value;render()};$('service').onchange=e=>{service=+e.target.value;render()};$('show').onchange=render;
+$('download').onclick=()=>{let rows=['CUSEC;residentes_estimados;km_h;servicio;con_acceso;porcentaje'];for(let a of [...areas,total])a[3].forEach((n,i)=>rows.push([a[0],Math.round(a[2]),speeds[Math.floor(i/6)],names[i%6],Math.round(n),pct(n,a[2])].join(';')));let link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+rows.join('\n')],{type:'text/csv;charset=utf-8'}));link.download='Novelda15.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)};render()
+</script></html>

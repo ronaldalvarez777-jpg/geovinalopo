@@ -1,0 +1,24 @@
+# GeoVinalopó | Población y ciudad de 15 minutos
+
+En el círculo de 1,5 km se estiman 24.230 residentes. A 4,5 km/h, unos 12.443 (51,4 %) podrían alcanzar los cinco tipos de servicio en viajes independientes de hasta 15 minutos. El destino sanitario elegido condiciona el resultado. A 4 y 5 km/h las estimaciones son 45,3 % y 59,7 %. Son escenarios, no intervalos de confianza.
+
+[Explorar el visor](https://ronaldalvarez777-jpg.github.io/geovinalopo/) · Ronald Alvarez Vaca · Geógrafo
+
+## Reproducción
+
+El visor estático está en docs/index.html. Los resultados agregados se encuentran en docs/cobertura.csv. Para regenerarlos con Python 3.12:
+
+1. Instala las dependencias con `python3.12 -m pip install -r requirements.txt` en un entorno virtual.
+2. Ejecuta las consultas de consulta.txt y servicios.txt en Overpass Turbo y guarda las respuestas JSON originales como red.json y servicios.json en la raíz.
+3. Para ejecutar preparar.py guarda en datos/ el [CSV 30841 del INE](https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30841.csv), los componentes del [seccionado INE 2024](https://www.ine.es/prodyser/cartografia/seccionado_2024.zip) y el GML building del [Catastro de Novelda](https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/03/03093-NOVELDA/A.ES.SDGC.BU.03093.zip), descomprimidos sin subcarpetas. Los ficheros en línea pueden actualizarse.
+
+4. Ejecuta `python3.12 preparar.py` y luego `python3.12 visor.py`. Copia index.html y cobertura.csv a docs/ para actualizar la web. El modelo genera también resultados.gpkg para QGIS.
+   
+Los datos originales pueden cambiar. La comprobación de 4.026 tramos y 86,2 % en analizar.py identifica la edición del 27 de diciembre de 2026. Si falla, revisa los cambios de red y recalcula las conclusiones de la plantilla antes de actualizar la web. Los datos por edificio se mantienen fuera del repositorio. Consulta [la metodología de red](RED.md).
+
+## Supuestos y validación
+
+Elaboración propia con datos del INE, Dirección General del Catastro y colaboradores de OpenStreetMap (ver RED.md). Cada sección reparte sus habitantes proporcionalmente a las viviendas catastrales, suponiendo igual ocupación media dentro de la sección. No se conocen viviendas vacías ni domicilios individuales. Las 22 secciones suman 26.448 habitantes. Se usan puntos interiores de 6.465 edificios en EPSG:25830. Siete fuera del límite se asignaron a la sección más cercana (hasta 40 m). Se conservan 4.485 dentro del círculo centrado en 38.385 N, 0.767 O.
+
+Se suma el enlace recto del edificio al nodo más próximo (máximo 204 m) a las distancias de red de RED.md, incluido el enlace al destino. No se verificaron portales ni barreras. Se cruzan población y límites de 2024 con Catastro y OSM de 2026. Es un escenario exploratorio, no una medición oficial ni una estimación de cobertura de todo el municipio.
+
