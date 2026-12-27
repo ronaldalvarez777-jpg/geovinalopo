@@ -10,8 +10,8 @@ header a{color:white;text-decoration:none;font-weight:600;font-size:14px}
 .story p{max-width:79ch;font-size:16px}
 .links{display:flex;flex-wrap:wrap;gap:18px;font-weight:600}
 @media(max-width:600px){header span{display:none}header a{margin-left:auto}.by{font-size:12px}}
-</style>
-<header><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#7fe0bf" stroke-width="2.5"><path d="M2 10L16 3 30 10 16 17Z M2 16L16 23 30 16 M2 22L16 29 30 22"/></svg><b>GeoVinalopó</b><a style="margin-left:auto" href="clima.html">Calor y vegetación</a><a href="veranos.html">2015–2025</a><a href="espacial.html">Patrones térmicos</a><a href="https://github.com/ronaldalvarez777-jpg/geovinalopo">GitHub ↗</a></header>
+</style><link rel="stylesheet" href="geo.css">
+<header class="gv"><a class="brand" href="./"><svg style="width:29px;height:29px" viewBox="0 0 32 32" fill="none" stroke="#88efbc" stroke-width="2.5"><path d="M2 10L16 3 30 10 16 17Z M2 16L16 23 30 16 M2 22L16 29 30 22"/></svg>GeoVinalopó</a><div class="gvlinks" role="navigation" aria-label="Secciones"><a href="index.html">Inicio</a><a href="acceso.html" aria-current="page">Accesibilidad</a><a href="clima.html">Calor y vegetación</a><a href="veranos.html">2015–2025</a><a href="espacial.html">Patrones térmicos</a></div><a class="git" href="https://github.com/ronaldalvarez777-jpg/geovinalopo">GitHub ↗</a></header>
 <main><div class="by">Ronald Alvarez Vaca · Geógrafo</div><h1>Novelda en 15 minutos</h1><p>¿Qué proporción de residentes puede llegar a pie a los cinco tipos de servicio? Explora un radio de 1,5 km en Novelda.</p>
 <article><section><nav><b>Cobertura por sección</b><select id="service" aria-label="Servicio"></select></nav>
 <div id="map"><svg id="geo" viewBox="-1630 -1630 3260 3260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa de secciones censales de Novelda"></svg><div id="north">N<br>▲</div><label id="dots"><input id="show" type="checkbox"> Ver destinos</label></div>

@@ -29,7 +29,7 @@ p90=float(np.percentile(cells.t,90))
 b['lst']=[float(z[0]) for z in t.sample(zip(b.x,b.y))]
 b['valid']=b.peso*np.isfinite(b.lst)
 b['hot']=b.valid*(b.lst>=p90)
-areas=json.loads((out/'index.html').read_text().split('const [areas,roads,points]=')[1].split(';')[0])[0]
+areas=json.loads((out/'acceso.html').read_text().split('const [areas,roads,points]=')[1].split(';')[0])[0]
 rows=[]
 for k in ['Total']+[a[0] for a in areas]:
  c=cells if k=='Total' else cells[cells.CUSEC==k]

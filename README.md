@@ -1,4 +1,10 @@
-# GeoVinalopó | Población y ciudad de 15 minutos
+# GeoVinalopó · Atlas urbano de Novelda
+
+[Portada](https://ronaldalvarez777-jpg.github.io/geovinalopo/) · [Accesibilidad](https://ronaldalvarez777-jpg.github.io/geovinalopo/acceso.html) · [Calor y vegetación](https://ronaldalvarez777-jpg.github.io/geovinalopo/clima.html) · [Once veranos](https://ronaldalvarez777-jpg.github.io/geovinalopo/veranos.html) · [Patrones térmicos](https://ronaldalvarez777-jpg.github.io/geovinalopo/espacial.html)
+
+Para regenerar la portada y la navegación ejecuta `python3.12 portada.py` después de actualizar los módulos. La plantilla es inicio.in. Las miniaturas sintetizan la red, las temperaturas de Landsat 8, las medianas de los once veranos y los grupos térmicos. Revisa los textos y cifras al cambiar de edición.
+
+## Población y ciudad de 15 minutos
 
 En el círculo de 1,5 km se estiman 24.230 residentes. A 4,5 km/h, unos 12.443 (51,4 %) podrían alcanzar los cinco tipos de servicio en viajes independientes de hasta 15 minutos. El destino sanitario elegido condiciona el resultado. A 4 y 5 km/h las estimaciones son 45,3 % y 59,7 %. Son escenarios, no intervalos de confianza.
 
@@ -6,13 +12,13 @@ En el círculo de 1,5 km se estiman 24.230 residentes. A 4,5 km/h, unos 12.443 (
 
 ## Reproducción
 
-El visor estático está en docs/index.html. Los resultados agregados se encuentran en docs/cobertura.csv. Para regenerarlos con Python 3.12:
+El visor estático está en docs/acceso.html. Los resultados agregados se encuentran en docs/cobertura.csv. Para regenerarlos con Python 3.12:
 
 1. Instala las dependencias con `python3.12 -m pip install -r requirements.txt` en un entorno virtual.
 2. Ejecuta las consultas de consulta.txt y servicios.txt en Overpass Turbo y guarda las respuestas JSON originales como red.json y servicios.json en la raíz.
 3. Para ejecutar preparar.py guarda en datos/ el [CSV 30841 del INE](https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30841.csv), los componentes del [seccionado INE 2024](https://www.ine.es/prodyser/cartografia/seccionado_2024.zip) y el GML building del [Catastro de Novelda](https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/03/03093-NOVELDA/A.ES.SDGC.BU.03093.zip), descomprimidos sin subcarpetas. Los ficheros en línea pueden actualizarse.
 
-4. Ejecuta `python3.12 preparar.py` y luego `python3.12 visor.py`. Copia index.html y cobertura.csv a docs/ para actualizar la web. El modelo genera también resultados.gpkg para QGIS.
+4. Ejecuta `python3.12 preparar.py` y luego `python3.12 visor.py`. Copia acceso.html y cobertura.csv a docs/ para actualizar la web. El modelo genera también resultados.gpkg para QGIS.
    
 Los datos originales pueden cambiar. La comprobación de 4.026 tramos y 86,2 % en analizar.py identifica la edición del 27 de diciembre de 2026. Si falla, revisa los cambios de red y recalcula las conclusiones de la plantilla antes de actualizar la web. Los datos por edificio se mantienen fuera del repositorio. Consulta [la metodología de red](RED.md).
 
@@ -25,7 +31,7 @@ Se suma el enlace recto del edificio al nodo más próximo (máximo 204 m) a las
 
 ## [Calor y vegetación](https://ronaldalvarez777-jpg.github.io/geovinalopo/clima.html)
 
-Ejecuta `python3.12 clima.py` tras preparar secciones.gpkg y viviendas.csv. El programa utiliza los GeoTIFF de docs/ y los límites incorporados en docs/index.html. La plantilla clima.in incluye la interpretación específica de 2025. Actualízala si cambian los datos. El script de Earth Engine está en docs/Novelda.js.
+Ejecuta `python3.12 clima.py` tras preparar secciones.gpkg y viviendas.csv. El programa utiliza los GeoTIFF de docs/ y los límites incorporados en docs/acceso.html. La plantilla clima.in incluye la interpretación específica de 2025. Actualízala si cambian los datos. El script de Earth Engine está en docs/Novelda.js.
 
 En docs/clima.csv, lst_C y ndvi son medianas espaciales sobre una malla común de 30 m. pearson mide la asociación lineal por sección. residentes, con_dato y en_p90 estiman respectivamente población del círculo, población con dato térmico y población en celdas que alcanzan el percentil 90 global de temperatura superficial. Se conservan decimales para permitir la agregación. Las estimaciones no miden riesgo sanitario.
 

@@ -1,0 +1,7 @@
+header.gv{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#092e34;color:white;gap:12px;padding:17px max(4%,(100% - 1300px)/2);border-bottom:1px solid #ffffff24}
+.gv a{color:#dbeae7;font:500 14px/1.5 system-ui;text-decoration:none}
+.gv a.brand{display:flex;align-items:center;gap:9px;color:white;font-size:21px;font-weight:720;letter-spacing:-.7px}
+.gvlinks{display:flex;flex-wrap:wrap;gap:8px 20px}
+.gv a:hover,.gv a[aria-current]{color:#8bf1bf;text-decoration:underline;text-underline-offset:6px}
+.gv a.git{font-weight:650}
+@media(max-width:980px){.gvlinks{order:3;width:100%;gap:9px 16px}.gvlinks a{font-size:13px}header.gv{padding:13px 4% 18px}}

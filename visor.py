@@ -19,5 +19,5 @@ streets=''.join('M'+coord(xy[a])+' '+coord(xy[z]) for a,z in graph.edges)
 poi=[[i,name,coord(project(x,y))] for i,name,x,y,*_ in points if np.linalg.norm(np.subtract(project(x,y),origin))<=1500]
 assert np.isclose(sum(a[2] for a in areas),b.peso.sum())
 payload=json.dumps([areas,streets,poi],ensure_ascii=False).replace('<','\\u003c')
-(base/'index.html').write_text((base/'visor.html.in').read_text().replace('DATA_JSON',payload))
+(base/'acceso.html').write_text((base/'visor.html.in').read_text().replace('DATA_JSON',payload))
 print(len(areas),len(poi))
