@@ -48,3 +48,11 @@ Ejecuta `python3.12 espacial.py` desde la raíz. El código lee docs/veranos.tif
 Se consideran bloques completos de 150 m, con vecindad de reina de primer orden. Moran global usa pesos estandarizados por fila y una prueba unilateral de asociación positiva. Para Gi* se incluye el propio bloque y se contrasta el valor absoluto del estadístico. Se reutilizan 9.999 permutaciones de las posiciones con semilla 2025 y se suma uno a numerador y denominador. Se ajustan los valores p locales por Benjamini–Hochberg dentro de cada verano. El conteo de años es descriptivo.
 
 El modelo de error espacial estima T = α + β·10·NDVI + u, u = λWu + ε. Se maximiza la verosimilitud gaussiana perfilada en una rejilla de λ de −0,99 a 0,99 con paso 0,005. Se incluye el logaritmo del determinante mediante la matriz simétrica similar a W. Las columnas ols y sem expresan °C por 0,1 de NDVI. Los diagnósticos de Moran de residuos e innovaciones son descriptivos. Los coeficientes pueden cambiar con la escala y las variables omitidas.
+
+## [Relieve e inundabilidad](https://ronaldalvarez777-jpg.github.io/geovinalopo/inundacion.html)
+
+Ejecuta `python3.12 descargar_relieve.py`, `python3.12 inundacion.py datos` y `python3.12 portada.py`. Las descargas de la Generalitat pueden cambiar. Revisa los textos si actualizas los datos.
+
+La ventana UTM 30N ETRS89 abarca E 683000–707000 y N 4232000–4268000. Se rasterizan por centro las capas 4 a 10 del servicio de ordenación territorial de la Generalitat. Se reproyecta el modelo de superficie a 30 m con interpolación bilineal. La pendiente se aproxima con la magnitud del gradiente. Los demás predictores se calculan con ventanas cuadradas antes de promediar en bloques de 4 × 4 píxeles. La comparación de referencia ordena las celdas por pendiente creciente. Los indicadores globales se calculan agrupando puntuaciones fuera de muestra. La comparación visual usa igual número de celdas, con desempate por orden de fila. No se validan sucesos de inundación. No usar para emergencias ni decisiones urbanísticas.
+
+Fuentes y licencias en la página del análisis. Elaboración propia sobre PATRICOVA (Generalitat Valenciana, CC BY) y Copernicus DEM GLO-30.

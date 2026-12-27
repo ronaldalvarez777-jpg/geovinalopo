@@ -2,13 +2,13 @@ from pathlib import Path
 import re,json,csv
 root=Path(__file__).parent
 d=root/'docs'
-links=['index','acceso','clima','veranos','espacial']
-labels=['Inicio','Accesibilidad','Calor y vegetación','2015–2025','Patrones térmicos']
+links=['index','acceso','clima','veranos','espacial','inundacion']
+labels=['Inicio','Accesibilidad','Calor y vegetación','2015–2025','Patrones térmicos','Inundabilidad']
 repo='https://github.com/ronaldalvarez777-jpg/geovinalopo'
 def header(page):
     items=''.join(f'<a href="{key}.html"'+(' aria-current="page"' if key==page else '')+f'>{label}</a>' for key,label in zip(links,labels))
     return f'''<header class="gv"><a class="brand" href="./"><svg style="width:29px;height:29px" viewBox="0 0 32 32" fill="none" stroke="#88efbc" stroke-width="2.5"><path d="M2 10L16 3 30 10 16 17Z M2 16L16 23 30 16 M2 22L16 29 30 22"/></svg>GeoVinalopó</a><div class="gvlinks" role="navigation" aria-label="Secciones">{items}</div><a class="git" href="{repo}">GitHub ↗</a></header>'''
-for key,template in zip(links[1:],['visor.html.in','clima.in','veranos.in','espacial.in']):
+for key,template in zip(links[1:],['visor.html.in','clima.in','veranos.in','espacial.in','inundacion.in']):
     for path in [root/template,d/(key+'.html')]:
         s=re.sub('<header.*?</header>',header(key),path.read_text(),count=1)
         if 'geo.css' not in s:s=s.replace('</style>','</style><link rel="stylesheet" href="geo.css">',1)
@@ -25,8 +25,16 @@ for key,title,metric,detail in [
  ('acceso','Novelda en 15 minutos','51,4 %','de residentes del área piloto con acceso estimado a cinco tipos de servicio a pie.'),
  ('clima','Calor y vegetación','47,58 °C','de temperatura superficial mediana en el verano de 2025. Explora su relación con el NDVI.'),
  ('veranos','Once veranos en Novelda','+3,43 °C','de diferencia entre las medianas de superficie de 2015 y 2025 según Landsat 8.'),
- ('espacial','Patrones térmicos','11 celdas','formaron parte de agrupaciones cálidas en al menos ocho de los once veranos.')]:
- if key=='acceso':
+ ('espacial','Patrones térmicos','11 celdas','formaron parte de agrupaciones cálidas en al menos ocho de los once veranos.'),
+ ('inundacion','Relieve e inundabilidad','6 franjas','de validación espacial para contrastar un bosque aleatorio con PATRICOVA.')]:
+ if key=='inundacion':
+    pic=''
+    for i,row in enumerate(list(csv.DictReader(open(d/'validacion.csv')))[:6]):
+        for j,k in enumerate(['AP_pendiente','AP_modelo']):
+            h=float(row[k])*150
+            color=['#b26c35','#007a71'][j]
+            pic+=f'<rect x="{12+37*i+14*j}" y="{100-h}" height="{h}" width="12" fill="{color}"/>'
+ elif key=='acceso':
     pic='<g transform="translate(120 53) scale(.033)">'+''.join(f'<path d="{p}" fill="{("#efb27b" if not n or a[11]/n<.5 else "#18847d")}" stroke="white" stroke-width="18"/>' for _,p,n,a in areas)+'</g>'
  elif key=='veranos':
     pts=[(12+i*21.6,94-(float(r['mediana_C'])-43)*17) for i,r in enumerate(csv.DictReader(open(d/'veranos.csv')))]
