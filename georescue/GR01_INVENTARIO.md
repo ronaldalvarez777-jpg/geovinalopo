@@ -29,3 +29,5 @@ Resultado: cuatro pruebas sintéticas del resumen y nueve del parser original su
 
 ## Estado de cierre
 GR-01 sigue abierta: exportación preliminar recibida y medible, pero falta topología original, cotejo con inventario oficial o inspección de puentes, verificación de servicios, cobertura funcional y confirmación de teselas MDT/LiDAR. No se inicia la simulación hasta cerrar estas puertas de validación.
+
+**Actualización 29/12/2026:** se recibió el JSON original con nodes[] y geometría; los 5.094 identificadores coinciden. El diagnóstico topológico está en [GR02_DIAGNOSTICO.md](GR02_DIAGNOSTICO.md). El inventario sigue siendo preliminar y no se valida la transitabilidad.
