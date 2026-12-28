@@ -1,0 +1,50 @@
+{
+  "estado": "contraste_diagnostico_sin_aplicar_restricciones",
+  "fuente": "OpenStreetMap; colaboradores OSM, ODbL 1.0; Overpass",
+  "timestamp_grafo": "2026-12-28T22:55:20Z",
+  "timestamp_complemento": "2026-12-28T23:05:36Z",
+  "sha256_complemento": "33ad6baebb1fe78a8560c8999eaa4f2d1541b19bcae93ae7ad76c6f9e97f4f28",
+  "bytes_complemento": 136500,
+  "elementos": 721,
+  "conteos": {
+    "node": 658,
+    "nodos_ford": 66,
+    "relation": 63
+  },
+  "nodos_barreras_por_tipo": {
+    "entrance": 1,
+    "gate": 583,
+    "bollard": 2,
+    "block": 3,
+    "chain": 3
+  },
+  "cotejo_nodos": {
+    "id_y_coordenadas_coinciden": 658
+  },
+  "etiquetas_acceso_nodos": {
+    "motorcar=yes": 8,
+    "sin_etiqueta_no_verificado": 641,
+    "access=unknown": 1,
+    "motorcar=no": 2,
+    "access=private": 6
+  },
+  "relaciones_por_tipo": {
+    "no_left_turn": 8,
+    "no_right_turn": 2,
+    "only_straight_on": 43,
+    "only_right_turn": 3,
+    "no_u_turn": 6,
+    "only_left_turn": 1
+  },
+  "diagnostico_relaciones": {
+    "candidata_no_aplicada": 16,
+    "sin_arco_saliente": 1,
+    "candidata_only_aplicacion_pendiente": 46
+  },
+  "advertencias": [
+    "Candidata significa correspondencia topológica, no validación de circulación.",
+    "No se aplican reglas de giro, ni se fusionan reglas only, ni se excluyen barreras.",
+    "Instantáneas distintas; coincidencia de IDs/coords no certifica versiones iguales de ways.",
+    "Vados y barreras OSM no equivalen a cierres, calados o estructuras verificadas."
+  ]
+}
