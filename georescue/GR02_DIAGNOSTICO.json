@@ -1,0 +1,55 @@
+{
+  "estado": "grafo_diagnostico_no_transitable",
+  "fuente": "OpenStreetMap; colaboradores OSM, ODbL 1.0; JSON original Overpass",
+  "timestamp_osm_base": "2026-12-28T22:55:20Z",
+  "sha256_original": "316fa252a008822ca737a139a151ab4c593df72d4ca25e922b4d412becd7232f",
+  "elementos_osm": 5094,
+  "crs": "EPSG:25830",
+  "vias": {
+    "ways_highway": 4923,
+    "ways_candidatos": 4899
+  },
+  "exclusiones": {
+    "golf_cartpath": 23,
+    "area_yes": 1
+  },
+  "nodos_grafo": 46610,
+  "nodos_dentro_consulta": 42576,
+  "nodos_dentro_nucleo": 23251,
+  "segmentos_fisicos_topologicos": 48868,
+  "arcos_dirigidos": 88675,
+  "longitud_ejes_completos_km": 1285.902901,
+  "componentes_debiles": 30,
+  "componente_debil_mayor_nodos": 44341,
+  "componentes_fuertes": 490,
+  "componente_fuerte_mayor_nodos": 43740,
+  "ubicaciones_con_varios_ids_no_fusionadas": 0,
+  "reglas_sentido_por_way": {
+    "explicito_directo": 1413,
+    "implicito_rotonda_o_motorway": 258,
+    "bidireccional_hipotesis": 3093,
+    "explicito_bidireccional": 121,
+    "explicito_inverso": 14
+  },
+  "acceso_por_way": {
+    "sin_etiqueta_no_verificado": 4849,
+    "access=destination": 4,
+    "motor_vehicle=no": 5,
+    "motorcar=no": 3,
+    "access=private": 22,
+    "motor_vehicle=yes": 8,
+    "access=no": 4,
+    "vehicle=private": 1,
+    "access=delivery": 1,
+    "access=unknown": 2
+  },
+  "segmentos_longitud_cero_excluidos": [],
+  "relaciones_restriccion_en_respuesta": 0,
+  "advertencias": [
+    "Grafo de diagnóstico incluye restricciones explícitas como atributos; no las elimina ni certifica circulación.",
+    "Sentidos sin etiqueta se modelizan según hipótesis documentadas; restricciones de giro y barreras no se han obtenido ni evaluado.",
+    "Longitud de ways completos sin recortar; incluye prolongaciones fuera del área de consulta. No equivale al inventario recortado.",
+    "Nodos OSM compartidos definen conexiones; no se unen cruces geométricos o coordenadas iguales con IDs distintos.",
+    "No está validado para rutas operativas, accesibilidad real ni emergencias."
+  ]
+}
