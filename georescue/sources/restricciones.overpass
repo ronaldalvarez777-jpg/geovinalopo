@@ -1,0 +1,11 @@
+[out:json][timeout:90];
+way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|track|road|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$"](38.32,-0.85,38.45,-0.68)->.roads;
+(
+ node(w.roads)["barrier"];
+ node(w.roads)["access"];
+ node(w.roads)["motor_vehicle"];
+ node(w.roads)["motorcar"];
+ node(w.roads)["ford"];
+ rel(bw.roads)["type"~"^restriction(:.*)?$"];
+);
+out body;
