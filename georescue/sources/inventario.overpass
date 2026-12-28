@@ -1,0 +1,8 @@
+[out:json][timeout:90];
+(
+  way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|track|road|motorway_link|trunk_link|primary_link|secondary_link|tertiary_link)$"](38.32,-0.85,38.45,-0.68);
+  way["waterway"~"^(river|stream|canal|drain|ditch|wadi)$"](38.32,-0.85,38.45,-0.68);
+  nwr["amenity"~"^(hospital|clinic|doctors|fire_station|police)$"](38.32,-0.85,38.45,-0.68);
+  nwr["emergency"="ambulance_station"](38.32,-0.85,38.45,-0.68);
+);
+out geom;
