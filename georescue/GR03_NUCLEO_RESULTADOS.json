@@ -1,0 +1,80 @@
+{
+  "estado": "diagnostico_terreno_no_rasante_no_inundacion",
+  "fuente": "MDT02 segunda cobertura CNIG/IGN; CC-BY 4.0 scne.es 2015-2021",
+  "fuentes": [
+    {
+      "archivo": "MDT02-ETRS89-HU30-0871-1-COB2 (1).tif",
+      "sha256": "64f904f3fb33bb7de944c33900bc025ff514c476a2e6572ef79329674d2425f5"
+    },
+    {
+      "archivo": "MDT02-ETRS89-HU30-0871-3-COB2 (1).tif",
+      "sha256": "6f514d4dad66c8e21df57146c9b74d8859ba37ecf29fc9da48e783fafca2e900"
+    }
+  ],
+  "crs": "EPSG:25830",
+  "res_m": 2.0,
+  "bbox_nucleo_wgs84": [
+    -0.825,
+    38.34,
+    -0.71,
+    38.43
+  ],
+  "bounds_mosaico": [
+    689847.0,
+    4245775.0,
+    700139.0,
+    4256013.0
+  ],
+  "shape": [
+    5119,
+    5146
+  ],
+  "area_pixeles_nucleo_km2": 100.393632,
+  "pixeles_nucleo": 25098408,
+  "elevacion_m": {
+    "n": 25098408,
+    "min": 170.53799438476562,
+    "max": 554.4149780273438,
+    "media": 285.90980912669113,
+    "p50": 275.15899658203125,
+    "p95": 399.9100036621094
+  },
+  "pendiente_grados": {
+    "n": 25098408,
+    "min": 0.0,
+    "max": 79.33362579345703,
+    "media": 7.178724492811674,
+    "p50": 2.4403140544891357,
+    "p95": 28.898452758789062
+  },
+  "pendiente_clases_grados": {
+    "0-5": 15903503,
+    "5-15": 4711996,
+    "15-30": 3395730,
+    "30-90": 1087179
+  },
+  "solapes": [
+    {
+      "teselas": [
+        "MDT02-ETRS89-HU30-0871-1-COB2 (1).tif",
+        "MDT02-ETRS89-HU30-0871-3-COB2 (1).tif"
+      ],
+      "diferencia_absoluta_m": {
+        "n": 1178434,
+        "min": 0.0,
+        "max": 0.0,
+        "media": 0.0,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "diferencia_mayor_1m": 0
+    }
+  ],
+  "metodo": "Primera tesela válida por orden lexicográfico; rejilla original alineada, sin remuestreo; núcleo por centro de píxel; margen 1 píxel para derivadas; diferencias centrales, 3×3 válido.",
+  "advertencias": [
+    "Cotas y pendientes de suelo, no tablero ni rasante vial.",
+    "No se valida inundabilidad ni circulación.",
+    "Solapes comparados sin ajuste; revisar diferencias y metadatos de adquisición antes de uso operativo.",
+    "No rellena nodata ni extrapola fuera del núcleo."
+  ]
+}
