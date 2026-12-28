@@ -1,0 +1,120 @@
+{
+  "estado": "inventario_preliminar_no_topologico",
+  "fuente": "OpenStreetMap; colaboradores OSM, ODbL 1.0; exportación Overpass Turbo",
+  "timestamp_exportado": "2026-12-28T22:55:20Z",
+  "sha256_original": "b2e9a8ab65698c19afb1f625e7227c088d313af0ed243e3c4e2b6365df14ba71",
+  "bytes_original": 5973831,
+  "n_features": 5094,
+  "duplicados": 0,
+  "geometrias_invalidas": [],
+  "tipos_geometria": {
+    "Polygon": 11,
+    "LineString": 5074,
+    "Point": 9
+  },
+  "vias_poligonos_u_otras_excluidas": 5,
+  "cauces_no_lineales_excluidos": 0,
+  "vias_por_clase": {
+    "living_street": 14,
+    "motorway": 107,
+    "motorway_link": 55,
+    "primary": 76,
+    "primary_link": 24,
+    "residential": 1443,
+    "secondary": 218,
+    "service": 975,
+    "tertiary": 351,
+    "tertiary_link": 17,
+    "track": 838,
+    "trunk": 76,
+    "trunk_link": 11,
+    "unclassified": 713
+  },
+  "cauces_por_clase": {
+    "canal": 20,
+    "ditch": 1,
+    "river": 9,
+    "stream": 126
+  },
+  "candidatos_puente_viario_por_clase": {
+    "motorway": 14,
+    "primary": 9,
+    "residential": 3,
+    "secondary": 6,
+    "service": 1,
+    "tertiary": 12,
+    "track": 8,
+    "trunk": 2,
+    "trunk_link": 2,
+    "unclassified": 18
+  },
+  "bridge_tags_todos_los_elementos": {
+    "yes": 75,
+    "aqueduct": 8
+  },
+  "servicios_por_tipo": {
+    "police": 6,
+    "clinic": 2,
+    "doctors": 7
+  },
+  "vias_por_oneway_etiqueta": {
+    "yes": 1413,
+    "sin_etiqueta": 3370,
+    "no": 121,
+    "-1": 14
+  },
+  "vias_con_maxspeed_etiqueta": 222,
+  "vias_con_referencias_nodos_explicitas": 0,
+  "crs_medicion": "EPSG:25830",
+  "ambitos": {
+    "consulta": {
+      "bbox_o_s_e_n": [
+        -0.85,
+        38.32,
+        -0.68,
+        38.45
+      ],
+      "vias": {
+        "elementos": 4918,
+        "longitud_km": 1201.26197
+      },
+      "cauces": {
+        "elementos": 156,
+        "longitud_km": 105.862287
+      },
+      "candidatos_puente_viario": {
+        "elementos": 75,
+        "longitud_km": 2.509049
+      },
+      "servicios_intersectan": 15
+    },
+    "nucleo": {
+      "bbox_o_s_e_n": [
+        -0.825,
+        38.34,
+        -0.71,
+        38.43
+      ],
+      "vias": {
+        "elementos": 3037,
+        "longitud_km": 657.393433
+      },
+      "cauces": {
+        "elementos": 47,
+        "longitud_km": 46.462613
+      },
+      "candidatos_puente_viario": {
+        "elementos": 49,
+        "longitud_km": 1.569215
+      },
+      "servicios_intersectan": 12
+    }
+  },
+  "notas": [
+    "Se mide longitud de líneas recortadas en EPSG:4326 y transformadas a EPSG:25830.",
+    "Las cifras son longitud de ejes OSM por way, no kilómetros únicos de carretera ni superficie de red.",
+    "Las etiquetas bridge identifican ways candidatos, no puentes físicos únicos, cotas o transitabilidad.",
+    "No se determina conectividad sin referencias originales de nodos OSM; el sentido y maxspeed requieren reglas explícitas.",
+    "Servicios sin verificación de actividad, entradas o disponibilidad. La ausencia de categorías no implica inexistencia."
+  ]
+}
