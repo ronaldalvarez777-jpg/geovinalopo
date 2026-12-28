@@ -47,3 +47,7 @@ Salida local: resumen.json y opcionalmente grafo.graphml (~54 MB en esta ejecuci
 - Verificar cobertura funcional y vías de rodeo en límites; revisar componentes menores (pueden ser errores, vías privadas o redes realmente separadas).
 - Obtener inventario contrastado de puentes, cauces y servicios, MDT/LiDAR con referencia vertical y fuentes; verificar accesos y cotas.
 - No ejecutar cierres, accesibilidad de población, rutas de emergencia ni priorización hasta superar la puerta correspondiente.
+
+## Actualización — fuentes complementarias recibidas
+
+Véase [GR02_RESTRICCIONES.md](GR02_RESTRICCIONES.md): contraste posterior de 658 nodos y 63 relaciones de giro. El diagnóstico original de esta página corresponde a la primera instantánea y no se modifica; todavía no se aplican reglas de circulación al grafo.
