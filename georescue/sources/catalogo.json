@@ -27,7 +27,7 @@
       "acceso": "https://overpass-api.de/api/interpreter",
       "uso": "Red candidata, etiquetas bridge/tunnel/layer, cauces y servicios esenciales",
       "licencia": "ODbL 1.0; atribuir a los colaboradores de OpenStreetMap",
-      "estado": "consulta preparada; intento principal HTTP 503 y alternativo HTTP 504; instantánea pendiente",
+      "estado": "GeoJSON real recibido del usuario 2026-12-28; validación preliminar realizada; JSON original con referencias de nodos pendiente",
       "acceso_alternativo": "https://overpass.private.coffee/api/interpreter"
     },
     {
