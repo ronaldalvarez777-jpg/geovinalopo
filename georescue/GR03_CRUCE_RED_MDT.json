@@ -1,0 +1,96 @@
+{
+  "estado": "diagnostico_suelo_en_ejes_no_rasante_no_inundacion",
+  "crs": "EPSG:25830",
+  "fuentes": {
+    "osm": "OpenStreetMap colaboradores ODbL 1.0",
+    "red_sha256": "316fa252a008822ca737a139a151ab4c593df72d4ca25e922b4d412becd7232f",
+    "complemento_sha256": "33ad6baebb1fe78a8560c8999eaa4f2d1541b19bcae93ae7ad76c6f9e97f4f28",
+    "fecha_red": "2026-12-28T22:55:20Z",
+    "fecha_complemento": "2026-12-28T23:05:36Z",
+    "mdt": "Obra derivada MDT02 CC-BY 4.0 scne.es 2015-2021",
+    "mdt_sha256": "b74fcac9be3052c603cba5855fd8386e5747e20a67f22f2d33f892fab3c6ae45",
+    "pendiente_sha256": "28827cf2ff1d69d49e05193910919b88d9df8cd284263aeb29c62ad1c4355c14"
+  },
+  "ways_nucleo": 3029,
+  "clases": {
+    "sin_etiqueta_bridge_tunnel": {
+      "ways": 2967,
+      "longitud_recortada_km": 653.127423267982,
+      "elevacion_suelo_m": {
+        "n": 328037,
+        "longitud_muestreada_m": 653091.9418357573,
+        "min": 175.9040069580078,
+        "max": 510.14898681640625,
+        "media_ponderada_longitud": 264.15209364487345
+      },
+      "pendiente_terreno_grados": {
+        "n": 328037,
+        "longitud_muestreada_m": 653091.9418357573,
+        "min": 0.0,
+        "max": 76.66014099121094,
+        "media_ponderada_longitud": 4.049389970382649
+      }
+    },
+    "bridge": {
+      "ways": 49,
+      "longitud_recortada_km": 1.5692148487382493,
+      "elevacion_suelo_m": {
+        "n": 807,
+        "longitud_muestreada_m": 1569.2148487382494,
+        "min": 183.5489959716797,
+        "max": 347.385009765625,
+        "media_ponderada_longitud": 238.605381411661
+      },
+      "pendiente_terreno_grados": {
+        "n": 807,
+        "longitud_muestreada_m": 1569.2148487382494,
+        "min": 0.11826526373624802,
+        "max": 61.81558609008789,
+        "media_ponderada_longitud": 6.917521869176073
+      }
+    },
+    "tunnel": {
+      "ways": 13,
+      "longitud_recortada_km": 0.28733531899042425,
+      "elevacion_suelo_m": {
+        "n": 150,
+        "longitud_muestreada_m": 287.33531899042424,
+        "min": 206.2790069580078,
+        "max": 275.4469909667969,
+        "media_ponderada_longitud": 239.6209818843882
+      },
+      "pendiente_terreno_grados": {
+        "n": 150,
+        "longitud_muestreada_m": 287.33531899042424,
+        "min": 0.10897054523229599,
+        "max": 71.01785278320312,
+        "media_ponderada_longitud": 19.794363840682735
+      }
+    }
+  },
+  "vados_osm": {
+    "en_nucleo": 26,
+    "fuera_nucleo": 40,
+    "sin_cotejo": 0,
+    "elevacion_suelo_m": {
+      "n": 26,
+      "min": 176.19700622558594,
+      "max": 402.9100036621094,
+      "media": 289.51846372164215
+    },
+    "pendiente_terreno_grados": {
+      "n": 26,
+      "min": 0.908135175704956,
+      "max": 26.91527557373047,
+      "media": 6.283430278301239
+    }
+  },
+  "metodo": "Ejes de ways candidatos recortados al núcleo, intervalos iguales de longitud <=2 m y muestra central por vecino más próximo de celda. Pesos por longitud de intervalo; no elimina doble calzada ni ways paralelos. Se mantienen por separado puentes y túneles. No se asigna rasante.",
+  "advertencias": [
+    "Los nodos ford=yes no acreditan vados físicos independientes ni su transitabilidad.",
+    "El MDT de suelo bajo puentes y sobre túneles no representa la cota de circulación.",
+    "La pendiente del terreno no mide pendiente longitudinal de carretera. Sin clasificación de peligrosidad.",
+    "Sin relleno de nodata; muestras de bordes cercanas a máscara pueden ser inválidas.",
+    "Para vados las medias son por registro, no por longitud. Las etiquetas ausentes no prueban ausencia de estructuras."
+  ]
+}
