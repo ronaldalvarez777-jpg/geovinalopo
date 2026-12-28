@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "revisado": "2026-12-28",
+  "piloto": {
+    "nombre": "Novelda y conexiones próximas del Vinalopó",
+    "bbox_nucleo_s_o_n_e": [
+      38.34,
+      -0.825,
+      38.43,
+      -0.71
+    ],
+    "bbox_consulta_s_o_n_e": [
+      38.32,
+      -0.85,
+      38.45,
+      -0.68
+    ],
+    "crs_intercambio": "EPSG:4326",
+    "crs_analisis": "EPSG:25830",
+    "nota": "Rectángulos exploratorios propuestos; no representan límites municipales ni cuenca hidrográfica. El margen no garantiza cobertura funcional completa. La extensión final se validará en GR-02."
+  },
+  "fuentes": [
+    {
+      "id": "osm",
+      "proveedor": "OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright",
+      "acceso": "https://overpass-api.de/api/interpreter",
+      "uso": "Red candidata, etiquetas bridge/tunnel/layer, cauces y servicios esenciales",
+      "licencia": "ODbL 1.0; atribuir a los colaboradores de OpenStreetMap",
+      "estado": "consulta preparada; intento principal HTTP 503 y alternativo HTTP 504; instantánea pendiente",
+      "acceso_alternativo": "https://overpass.private.coffee/api/interpreter"
+    },
+    {
+      "id": "mdt",
+      "proveedor": "IGN/CNIG",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/modelos-digitales-elevaciones",
+      "uso": "MDT05 5 m; evaluar MDT02 o MDT50 cm según cobertura y fecha",
+      "licencia": "compatible CC-BY 4.0; verificar atribución del producto elegido",
+      "estado": "catálogo confirmado; teselas locales y referencia vertical pendientes"
+    },
+    {
+      "id": "lidar",
+      "proveedor": "IGN/CNIG PNOA",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/",
+      "uso": "Nube de puntos LAZ, verificación de cotas en estructuras y accesos",
+      "licencia": "compatible CC-BY 4.0; verificar atribución del vuelo",
+      "estado": "producto confirmado; cobertura, densidad y teselas pendientes"
+    },
+    {
+      "id": "patricova",
+      "proveedor": "Generalitat Valenciana / ICV",
+      "url": "https://carto.icv.gva.es/arcgis/rest/services/tm_infraestructuras/ordenacion_territorial/MapServer",
+      "uso": "Peligrosidad oficial y categorías; conservar geometría y metadatos",
+      "licencia": "verificar en metadatos de capas y edición",
+      "estado": "servicio identificado; cobertura/descarga original pendientes"
+    },
+    {
+      "id": "snczi",
+      "proveedor": "MITECO",
+      "url": "https://www.miteco.gob.es/es/agua/temas/gestion-de-los-riesgos-de-inundacion/snczi.html",
+      "uso": "Escenarios oficiales de inundación y calados cuando estén disponibles",
+      "licencia": "verificar metadatos y condiciones del producto",
+      "estado": "catálogo confirmado; capas específicas del piloto pendientes"
+    },
+    {
+      "id": "ine_catastro",
+      "proveedor": "INE y Dirección General del Catastro",
+      "url": "https://www.ine.es/",
+      "uso": "Población agregada y asignación espacial validada; reutilizar metodología del atlas",
+      "licencia": "verificar edición y condiciones antes de publicar derivados",
+      "estado": "metodología existente; insumos originales no versionados"
+    },
+    {
+      "id": "sentinel1",
+      "proveedor": "Copernicus",
+      "url": "https://dataspace.copernicus.eu/",
+      "uso": "Escenas SAR por episodio histórico, fase GR-07",
+      "licencia": "verificar condiciones y atribución de datos/producto",
+      "estado": "candidato; escenas y fechas pendientes"
+    }
+  ]
+}
