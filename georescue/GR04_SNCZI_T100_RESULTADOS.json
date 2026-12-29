@@ -1,0 +1,138 @@
+{
+  "estado": "comparacion_planimetrica_no_validacion_hidraulica",
+  "crs": "EPSG:25830",
+  "fuentes": {
+    "snczi": "© Ministerio para la Transición Ecológica y el Reto Demográfico",
+    "gpkg_sha256": "b4e915951050a6b4efc79082dc82348b116ad31332b95d7340b32cf53b3a39fd",
+    "url": "https://gis.miteco.gob.es/geoserver/ogc/features/v1/collections/agua:Zi_laminas_q100/items?bbox=-0.825,38.34,-0.71,38.43&limit=100",
+    "fecha_descarga": "2026-12-29T09:33:04.409Z",
+    "patricova": "Generalitat Valenciana / ICV",
+    "patricova_sha256": "883d81ad0910e646173f2e65203b2ff1b0dd053d9c3233f9825255808f3585b8",
+    "osm": "© colaboradores OpenStreetMap ODbL 1.0",
+    "red_sha256": "316fa252a008822ca737a139a151ab4c593df72d4ca25e922b4d412becd7232f",
+    "complemento_sha256": "33ad6baebb1fe78a8560c8999eaa4f2d1541b19bcae93ae7ad76c6f9e97f4f28"
+  },
+  "motor": {
+    "gdal": "3.10.3",
+    "geos": "3.13"
+  },
+  "snczi_registros": [
+    {
+      "id_zona": "8070169",
+      "rio": "Río Vinalopó",
+      "hipotesis": "Q100 régimen alterado",
+      "fecha_apro": "1996-02-29T23:00:00Z",
+      "area_recortada_km2": 0.27032610728097106
+    },
+    {
+      "id_zona": "ES080_T100_321",
+      "rio": "Rambla del Salitre",
+      "hipotesis": "Q100 régimen alterado",
+      "fecha_apro": "2011-10-31T23:00:00Z",
+      "area_recortada_km2": 0.0021763836167316185
+    },
+    {
+      "id_zona": "ES080_T100_322",
+      "rio": "Rambla de Alcana - Rambla del Río o Riu Tarafa",
+      "hipotesis": "Q100 régimen alterado",
+      "fecha_apro": "2011-10-31T23:00:00Z",
+      "area_recortada_km2": 0.3449778495537335
+    },
+    {
+      "id_zona": "ES080_T100_325",
+      "rio": "Rambla de Orino - Río Vinalopó",
+      "hipotesis": "Q100 régimen alterado",
+      "fecha_apro": "2011-10-31T23:00:00Z",
+      "area_recortada_km2": 1.52924322259994
+    },
+    {
+      "id_zona": "7241",
+      "rio": "Río Vinalopó",
+      "hipotesis": "Q100 régimen alterado",
+      "fecha_apro": "1998-02-28T23:00:00Z",
+      "area_recortada_km2": 0.3012864461313307
+    }
+  ],
+  "patricova_poligonos_por_nivel": {
+    "1": 4,
+    "6": 6,
+    "3": 2,
+    "7": 74
+  },
+  "area_nucleo_km2": 100.39363160080515,
+  "ways_nucleo": 3029,
+  "longitud_ejes_nucleo_m": 654983.9734357093,
+  "vados_nucleo": 26,
+  "comparacion": {
+    "snczi_t100": {
+      "ways": 208,
+      "longitud_m": 17346.00188591983,
+      "bridge_ways": 29,
+      "tunnel_ways": 0,
+      "vados": 3,
+      "ways_contacto_puntual": 0,
+      "area_km2": 2.4474178409860396
+    },
+    "patricova_todos": {
+      "ways": 530,
+      "longitud_m": 73801.15606579353,
+      "bridge_ways": 35,
+      "tunnel_ways": 2,
+      "vados": 16,
+      "ways_contacto_puntual": 0,
+      "area_km2": 13.517535978382137
+    },
+    "patricova_1_6": {
+      "ways": 371,
+      "longitud_m": 43847.664248703266,
+      "bridge_ways": 32,
+      "tunnel_ways": 0,
+      "vados": 9,
+      "ways_contacto_puntual": 0,
+      "area_km2": 6.67512411298652
+    },
+    "comun_snczi_patricova": {
+      "ways": 180,
+      "longitud_m": 14634.620886615821,
+      "bridge_ways": 29,
+      "tunnel_ways": 0,
+      "vados": 2,
+      "ways_contacto_puntual": 0,
+      "area_km2": 2.1607091326109638
+    },
+    "solo_snczi": {
+      "ways": 72,
+      "longitud_m": 2711.3809993040522,
+      "bridge_ways": 2,
+      "tunnel_ways": 0,
+      "vados": 1,
+      "ways_contacto_puntual": 0,
+      "area_km2": 0.286708708377784
+    },
+    "solo_patricova": {
+      "ways": 425,
+      "longitud_m": 59166.535179175786,
+      "bridge_ways": 10,
+      "tunnel_ways": 2,
+      "vados": 14,
+      "ways_contacto_puntual": 0,
+      "area_km2": 11.356826845782628
+    },
+    "union": {
+      "ways": 558,
+      "longitud_m": 76512.53706509562,
+      "bridge_ways": 35,
+      "tunnel_ways": 2,
+      "vados": 17,
+      "ways_contacto_puntual": 0,
+      "area_km2": 13.804244686773249
+    }
+  },
+  "advertencias": [
+    "Los escenarios PATRICOVA y T100 no equivalen. Comparación de geometrías cartografiadas, no evaluación de exactitud.",
+    "El archivo T100 es un recorte; sin respuesta original ni conteo total de la API no se certifica exhaustividad de la descarga ni cobertura hidráulica.",
+    "Estudios de distinta fecha e hipótesis; no se suman polígonos solapados.",
+    "Las geometrías de diferencia incluyen bordes compartidos; conteos de objetos no son aditivos, tampoco los vados en límites.",
+    "No se determina calado en calzada/tablero, riesgo, cierre ni tránsito."
+  ]
+}
